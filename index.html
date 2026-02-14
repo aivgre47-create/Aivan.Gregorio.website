@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Final Project - Aivan Samuel S. Gregorio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+body { margin:0; }
+
+/* 🌌 Galaxy Background */
+.cool-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 30%, #1e3a8a, transparent 40%),
+    radial-gradient(circle at 80% 70%, #7c3aed, transparent 40%),
+    radial-gradient(circle at 50% 50%, #0ea5e9, transparent 40%),
+    #0f172a;
+}
+
+/* 🔴 Red Neon Background */
+.red-bg {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #7f1d1d, #b91c1c, #ef4444, #7f1d1d);
+  background-size: 400% 400%;
+  animation: redMove 10s ease infinite;
+}
+
+@keyframes redMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Image Mask Name */
+.mask-text {
+  font-size: 3rem;
+  font-weight: 900;
+  background: url("profile.jpg");
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: moveBg 8s infinite alternate;
+}
+
+@keyframes moveBg {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Profile Image */
+.profile {
+  width: 180px;
+  height: 180px;
+  border-radius: 9999px;
+  border: 4px solid white;
+  object-fit: cover;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Glass Card */
+.card {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+function App() {
+  const [dark, setDark] = useState(true);
+
+  return (
+    <div className={dark ? "cool-bg text-white" : "red-bg text-white"}>
+
+      <div className="text-center px-4 py-10 min-h-screen">
+
+        <button
+          onClick={() => setDark(!dark)}
+          className="mb-6 px-6 py-2 rounded-full bg-black/40 hover:bg-black/60 transition text-white shadow-lg"
+        >
+          Toggle Theme
+        </button>
+
+        <h1 className="mask-text">
+          AIVAN SAMUEL S. GREGORIO
+        </h1>
+
+        <p className="mt-2 opacity-80">
+          Future Civil Engineer
+        </p>
+
+        <div className="flex justify-center mt-6">
+          <img src="profile.jpg" className="profile" />
+        </div>
+
+        {/* INTRODUCTION */}
+        <div className="card max-w-xl mx-auto mt-10 p-6 rounded-2xl shadow-xl">
+          <h2 className="text-2xl font-bold mb-4">Introduction</h2>
+          <p>
+            Hello! I am Aivan Samuel S. Gregorio, 18 years old from Antipolo City.
+            I dream of becoming a Civil Engineer because it aligns with my interests
+            and makes me feel that I truly belong.
+          </p>
+          <p className="mt-4 italic text-red-200">
+            "People's lives don't end when they die, it ends when they lose faith."
+          </p>
+        </div>
+
+        {/* PERSONAL INFO */}
+        <div className="card max-w-xl mx-auto mt-10 p-6 rounded-2xl shadow-xl">
+          <h2 className="text-2xl font-bold mb-4">Personal Information</h2>
+          <p><b>Age:</b> 18</p>
+          <p><b>Birthday:</b> February 19, 2007</p>
+          <p><b>Birthplace:</b> Antipolo City</p>
+          <p><b>Address:</b> Rizal, Antipolo Hills Subd., Orchids St., BLK 10 LOT 9</p>
+          <p><b>Parents:</b> Aimee Vania L. Solis</p>
+          <p><b>Parent's Work:</b> Team Leader</p>
+        </div>
+
+        {/* HOBBIES */}
+        <div className="card max-w-xl mx-auto mt-10 p-6 rounded-2xl shadow-xl">
+          <h2 className="text-2xl font-bold mb-4">Hobbies & Talents</h2>
+          <p><b>Hobbies:</b> Playing games, Chess, Cubing</p>
+          <p><b>Talent:</b> Understanding and Listening</p>
+        </div>
+
+        {/* DREAM COURSE */}
+        <div className="card max-w-xl mx-auto mt-10 p-6 rounded-2xl shadow-xl">
+          <h2 className="text-2xl font-bold mb-4">Dream Course</h2>
+          <p><b>Civil Engineering</b></p>
+          <p className="mt-2">
+            I chose this course because it aligns with my interests
+            and where I feel I truly belong.
+          </p>
+        </div>
+
+        {/* LANGUAGES / TOOLS */}
+        <div className="card max-w-xl mx-auto mt-10 p-6 rounded-2xl shadow-xl">
+          <h2 className="text-2xl font-bold mb-4">Languages / Tools</h2>
+          <p>HTML</p>
+          <p>CSS</p>
+          <p>Tailwind CSS</p>
+          <p>React JS</p>
+        </div>
+
+        {/* LOCATION */}
+        <div className="card max-w-xl mx-auto mt-10 p-6 rounded-2xl shadow-xl">
+          <h2 className="text-2xl font-bold mb-4">My Location</h2>
+
+          <p className="mb-4">
+            Antipolo Hills Subdivision, Rizal
+          </p>
+
+          <iframe
+            className="w-full h-[300px] rounded-lg border-2 border-white/20 shadow-lg"
+            src="https://maps.google.com/maps?q=Antipolo%20Hills%20Subdivision%20Rizal&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+          ></iframe>
+
+          <a
+            href="https://www.google.com/maps/place/Antipolo+Hills+Subdivision,+Rizal"
+            target="_blank"
+            className="inline-block mt-4 px-5 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition"
+          >
+            View on Google Maps
+          </a>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body>
+</html>
